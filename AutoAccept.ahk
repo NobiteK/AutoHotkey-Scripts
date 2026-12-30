@@ -2,9 +2,6 @@
     Controls:
     PgUp - Toggle Script ON/OFF
     End - Close Script
-
-    Works with 1920x1080, 1440x1080, and 1280x960.
-    Change the "preset" variable to 1, 2, or 3 to match your resolution.
 */
 
 #SingleInstance Force
@@ -12,7 +9,10 @@
 SetWorkingDir %A_ScriptDir%
 SetBatchLines -1
 
-; Preset: 1 = 1920x1080 | 2 = 1440x1080 | 3 = 1280x960
+/* 
+	Set preset value to 1 = 1920x1080 | 2 = 1440x1080 | 3 = 1280x960 ‼️‼️‼️
+*/
+
 preset := 2
 
 if (preset = 1) {
@@ -38,22 +38,28 @@ ScanInterval := 500
 
 enabled := false
 
+InitDarkModeApp()
 Menu, Tray, NoStandard
-Menu, Tray, Add, Toggle AutoAccept, ToggleScript
+Menu, Tray, Add, Toggle, ToggleScript
+Menu, Tray, Icon, Toggle, % A_WinDir "\System32\shell32.dll", 132
+Menu, Tray, Add
 Menu, Tray, Add, Exit, ExitScript
+Menu, Tray, Icon, Exit, % A_WinDir "\System32\shell32.dll", 28
 Menu, Tray, Tip, AutoAccept CS2 [OFF]
 Menu, Tray, Icon, % A_WinDir "\System32\shell32.dll", 132
-Menu, Tray, Default, Toggle AutoAccept
+Menu, Tray, Default, Toggle
 
 PgUp::
 enabled := !enabled
 if (enabled) {
     Menu, Tray, Icon, % A_WinDir "\System32\shell32.dll", 145
+    Menu, Tray, Icon, Toggle, % A_WinDir "\System32\shell32.dll", 145
     Menu, Tray, Tip, AutoAccept CS2 [ON]
     SoundBeep, 1000, 150
     SetTimer, ScanForAccept, %ScanInterval%
 } else {
     Menu, Tray, Icon, % A_WinDir "\System32\shell32.dll", 132
+    Menu, Tray, Icon, Toggle, % A_WinDir "\System32\shell32.dll", 132
     Menu, Tray, Tip, AutoAccept CS2 [OFF]
     SoundBeep, 400, 200
     SetTimer, ScanForAccept, Off
@@ -101,3 +107,12 @@ return
 ExitScript:
     GoSub, End
 return
+
+InitDarkModeApp() {
+    if (hUx := DllCall("LoadLibrary", "Str", "uxtheme.dll", "Ptr")) {
+        if (fn := DllCall("GetProcAddress", "Ptr", hUx, "Ptr", 135, "Ptr"))
+            DllCall(fn, "Int", 2)
+        if (fn := DllCall("GetProcAddress", "Ptr", hUx, "Ptr", 136, "Ptr"))
+            DllCall(fn)
+    }
+}

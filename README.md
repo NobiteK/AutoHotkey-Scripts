@@ -41,7 +41,7 @@ High-performance auto-clicker with GUI, customizable speed, hotkey and mouse but
 
 ## 🎯 TriggerBot
 
-Pixel-based triggerbot that automatically shoots when detecting color changes at crosshair position. 80-200ms random shot delay, 15px color threshold.
+Pixel-based triggerbot that samples near the mouse cursor and fires when the RGB color changes. Uses a 15-point per-channel threshold, a random 80–200 ms check interval and a 600 ms shot cooldown.
 
 ### Controls
 | Key | Action |
@@ -66,25 +66,50 @@ Pixel-based auto-accept that automatically clicks the accept button when detecti
 
 ## 💬 AutoMessage
 
-Automatically sends a customizable message at customizable intervals with always-on-top GUI with customizable hotkey, and optional Enter key press after each message option.
+Automatically sends a customizable message at configurable intervals. The always-on-top GUI includes a customizable toggle key and an optional Enter press after each message.
 
 ### Controls
 | Key | Action |
 |-----|--------|
-| `=` or `F1` | Toggle ON/OFF |
+| `=` (default, customizable) or `F1` | Toggle ON/OFF |
 | `End` | Close script |
+
+---
+
+## 🖱️ AutoScroll
+
+GUI-based auto-scroll with configurable wheel notches per pulse, interval, direction and toggle key.
+
+### Controls
+| Key | Action |
+|-----|--------|
+| `Q` | Toggle scrolling (customizable) |
+| `End` | Close script |
+
+---
+
+## 🔒 FullscreenCursorLock
+
+Keeps the cursor inside fullscreen apps on the primary monitor. The tray menu lets you pause the lock, choose the edge margin and enable startup launch.
+
+### Controls
+| Key | Action |
+|-----|--------|
+| `LCtrl + LAlt + L` | Toggle cursor lock |
+| `LCtrl + LAlt + Q` | Close script|
+| Double-click tray icon | Toggle cursor lock |
 
 ---
 
 ## 🚪 DoorSpam
 
-Made for CS2 - rapidly spams the 'E' key while holding mouse button 4 (side button) for spam opening doors.
+Made for CS2 - rapidly spams the 'E' key while holding the side mouse button (Mouse 4) to spam open doors.
 
 ### Controls
 | Key | Action |
 |-----|--------|
 | `\` | Toggle script ON/OFF |
-| `Mouse 4` | Hold to spam |
+| `Mouse 4 (side button)` | Hold to spam |
 | `Home` | Close script |
 
 ---
@@ -104,5 +129,11 @@ Prevents AFK kicks by simulating realistic player movement with random WASD inpu
 ## ⏰ Shutdown Timer GUI
 
 Simple GUI for scheduling Windows system shutdowns.
+
+### Controls
+| Key | Action |
+|-----|--------|
+| `Enter` | Schedule shutdown |
+| `Esc` | Close window |
 
 <img align="center" src="https://raw.githubusercontent.com/NobiteK/NobiteK/main/banner.png" />
